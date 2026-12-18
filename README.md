@@ -1,123 +1,64 @@
-# Agent Playbook · Agent 操作指南
+# Agent Playbook · Keep your AI on the architecture without killing good ideas
 
-> 让 AI 守住架构，又不扼杀好点子。
+English · [中文](README.zh.md)
 
-[English](README.en.md) · 中文
+> Your AI forgets. Your repo doesn't.
+> A copy-paste project skeleton for people who build products with AI agents and no coding background: an architecture doc, an AI workflow, a repo matrix and versioning rules.
 
-> AI 会忘，仓库不会。
-> 一套给“零代码背景、靠 AI Agent 做产品”的人用的项目骨架：架构文档 + AI 工作流 + 仓库矩阵 + 版本规则，复制即用。
+I'm [@LangIdeas](https://x.com/LangIdeas). I have zero coding background and built OrdCat entirely with an AI agent. This playbook is what I learned the hard way. It solves three problems:
 
-我是 [@LangIdeas](https://x.com/LangIdeas)，没有编程背景，全程用 AI Agent 做出了 OrdCat。这套东西是我踩坑后整理出来的，解决三个问题：
-
-| 问题 | 这套指南的解法 | 详细说明 |
+| Problem | What the playbook does | Read more |
 |---|---|---|
-| **架构漂移**：AI 上下文有限，加功能时换库、换写法，项目越改越乱，最后烂尾 | 开工前定好架构，写进 `ARCHITECTURE.md`；每次任务先读再动手 | [01 为什么](docs/guide/01-why.md) |
-| **约束太死**：规则写死了，AI 只会复制旧模式，错过更好的方案 | 规则分两级（硬红线 / 软默认）+ 先提案 A/B/C 再开工 + spike 实验分支 + 文档随项目升级 | [03 日常工作流](docs/guide/03-daily-workflow.md) |
-| **仓库怎么分**：代码、数据、开源部分、AI 记录混在一起 | 私有主仓是唯一真源，按白名单单向导出到公开仓；数据走 LFS / 对象存储 | [04 仓库矩阵](docs/guide/04-repo-matrix.md) |
+| **Architecture drift**: the AI's context is limited, so each new feature brings a new library or pattern until the project falls apart | Decide the architecture first, save it as `ARCHITECTURE.md`, and make the AI read it before every task | [01 Why](docs/guide/en/01-why.md) |
+| **Too rigid**: strict rules make the AI copy old patterns and miss better solutions | Two tiers of rules (hard red lines / soft defaults) + propose A/B/C before building + `spike/` branches + a doc that grows with the project | [03 Daily workflow](docs/guide/en/03-daily-workflow.md) |
+| **How to split repos**: code, data, open parts and AI notes all mixed together | One private repo is the single source of truth; a whitelist exports to the public repo; data goes to LFS or object storage | [04 Repo matrix](docs/guide/en/04-repo-matrix.md) |
 
-![架构漂移](docs/images/01-architecture-drift.png)
+![Architecture drift](docs/images/01-architecture-drift.png)
 
----
-
-## 30 秒看懂
+## In 30 seconds
 
 ```
-开工前   和 AI 讨论架构 → 写成 ARCHITECTURE.md → 锁进仓库
-每个功能 提案模式（A 沿用 / B 融合 / C 重设计，你来选）
-        → 开工模式（新会话：规格 → feat 分支 → 检查全绿 → 会话记录 → Squash PR）
-架构要变 写 ADR → 更新 ARCHITECTURE.md（架构版本 +1）→ 同步样板和 CI
-每 3–5 个功能 大扫除：查代码偏离，也查规则本身是否过时
+Before coding     Discuss the architecture with the AI → ARCHITECTURE.md → commit it
+Every feature     Proposal mode (A keep / B blend / C redesign, you choose)
+                  → Build mode (fresh session: spec → feat branch → checks green → session log → squash PR)
+Architecture move Write an ADR → update ARCHITECTURE.md (version +1) → sync the example and CI
+Every 3–5 features Clean-up pass: check the code for drift, and check the rules for being outdated
 ```
 
-![先提案再开工](docs/images/03-propose-then-build.png)
+![Strict where it matters, free where it helps](docs/images/02-rule-tiers.png)
 
----
+![Propose first, then build](docs/images/03-propose-then-build.png)
 
-## 最快开局：把这段发给你的 AI Agent
+## Fastest start: send this to your AI agent
 
-在新项目里，第一句话发下面这段（把最后一行换成你的想法）。Agent 会自己把模板复制进项目，规则变成项目里的文件，以后每次开工都会自动读取。
+In a new project, send this as your first message (replace the last line with your idea). The agent copies the template into your project, so the rules become files it reads at the start of every task.
 
-> 只把图或链接发给 AI 是不够的：图是给人看的，链接它读完，下一个会话就忘了。
-
-```
-请先不要写任何业务代码。
-
-1. 克隆 https://github.com/langideas/Agent-Playbook，把里面 template/ 文件夹的全部内容（包括 . 开头的隐藏文件）复制到当前项目根目录，然后删掉克隆下来的临时文件夹。
-2. 读一遍该仓库的 docs/guide/02-quickstart.md，了解整套工作流程。
-3. 按 ai/prompts/00-init-architecture.md 的步骤，和我一起定架构、填写 ARCHITECTURE.md 和 AGENTS.md。
-4. 以后这个项目的所有开发都按 AGENTS.md 和 ARCHITECTURE.md 来。
-
-我的项目想法：<在这里写你的想法>
-```
-
-适用于能用终端的 Agent（Claude Code、Codex、Cursor 等）。网页版 AI 不能克隆仓库，就按下面的手动步骤来。
-
----
-
-## 快速开始（个人项目做完前 4 步就能开工）
-
-![七步起步](docs/images/06-quick-start.png)
-
-1. **复制模板**：把 [`template/`](template/) 里的文件复制到你的新项目根目录
-2. **和 AI 定架构**：把 [`template/ai/prompts/00-init-architecture.md`](template/ai/prompts/00-init-architecture.md) 发给 AI，讨论后让它填好 `ARCHITECTURE.md`
-3. **让 AI 先做样板**：用 `features/_example/` 做一个最小功能，配好 CI 检查
-4. **每个新功能**：先发 [提案提示词](template/ai/prompts/01-propose.md)，选定后开新会话发 [开工提示词](template/ai/prompts/02-build.md)
-
-完整的手把手步骤（含命令和提示词）见 👉 **[02 详细操作步骤](docs/guide/02-quickstart.md)**
-
----
-
-## 目录
+> Just showing the AI the diagrams or the link isn't enough: diagrams are for humans, and a link is forgotten by the next session.
 
 ```
-Agent-Playbook/
-├── README.md / README.en.md
-├── docs/
-│   ├── guide/
-│   │   ├── 01-why.md               问题：架构漂移 & 约束太死
-│   │   ├── 02-quickstart.md        从零到第一个功能的详细步骤
-│   │   ├── 03-daily-workflow.md    日常使用：提案 → 开工 → 升级架构
-│   │   ├── 04-repo-matrix.md       仓库矩阵、开源导出、数据存放
-│   │   ├── 05-tools.md             Claude Code / Cursor / Codex / Copilot 接入
-│   │   ├── 06-faq.md               常见问题
-│   │   └── en/                     英文版教程
-│   └── images/                     说明图
-├── template-en/                    英文版模板
-└── template/                       ← 复制到你的项目里（中文版）
-    ├── ARCHITECTURE.md             技术蓝图 + 硬红线 + AI 工作流（≤200 行）
-    ├── AGENTS.md                   AI 每次开工的短指令
-    ├── CLAUDE.md                   Claude Code 入口（指向 AGENTS.md）
-    ├── CHANGELOG.md
-    ├── docs/VERSIONING.md          分支、提交、发版、回滚
-    ├── docs/specs/_TEMPLATE.md     功能规格（含 A/B/C 方案）
-    ├── ai/decisions/_TEMPLATE.md   ADR：架构为什么变
-    ├── ai/sessions/_TEMPLATE.md    AI 会话记录
-    ├── ai/prompts/                 复制即用的提示词
-    ├── features/_example/          Golden Path 样板说明
-    ├── scripts/export-public.sh    按白名单导出公开仓
-    ├── public-manifest.txt         开源白名单
-    ├── .github/                    PR 模板、CI、release-please
-    ├── .gitignore  .env.example  commitlint.config.js
+Don't write any product code yet.
+
+1. Clone https://github.com/langideas/Agent-Playbook and copy everything in its template-en/ folder (including hidden files starting with .) into this project's root, then delete the cloned temp folder.
+2. Read docs/guide/en/02-quickstart.md in that repo to learn the whole workflow.
+3. Follow ai/prompts/00-init-architecture.md: work out the architecture with me and fill in ARCHITECTURE.md and AGENTS.md.
+4. From now on, all work on this project follows AGENTS.md and ARCHITECTURE.md.
+
+My project idea: <your idea here>
 ```
 
-## 文档分工
+Works with agents that have a terminal (Claude Code, Codex, Cursor and similar). A web chat AI can't clone repos, so use the manual steps below.
 
-| 文档 | 给谁看 | 管什么 |
-|---|---|---|
-| `ARCHITECTURE.md` | AI + 你 | 系统是什么、红线、AI 工作流 |
-| `AGENTS.md` | AI | 每次开工的简短指令 |
-| `docs/VERSIONING.md` | AI + 你 | 分支、提交、发版、回滚 |
-| `docs/specs/` | AI + 你 | 每个功能的规格和方案选择 |
-| `ai/decisions/` | AI + 你 | 架构为什么这样变（ADR） |
-| `ai/sessions/` | 你 | AI 会话记录（脱敏精选后可公开） |
+## Quick start
 
-## 核心理念
+1. Copy everything in [`template-en/`](template-en/) into your new project's root.
+2. Send [`template-en/ai/prompts/00-init-architecture.md`](template-en/ai/prompts/00-init-architecture.md) to your AI and let it fill in `ARCHITECTURE.md` with you.
+3. Have the AI build one tiny feature in `features/_example/` and set up CI checks.
+4. For every new feature: send the [propose prompt](template-en/ai/prompts/01-propose.md), pick an option, then open a fresh session with the [build prompt](template-en/ai/prompts/02-build.md).
 
-- **AI 需要的是一张项目地图，而不只是指令。**
-- **严在该严的地方，松在能松的地方。** 硬红线锁地基，软默认留给更好的想法。
-- **先提案，再开工。** AI 每次先拿出新想法，你来选，确认符合规则再写代码。
-- **文档随项目成长，而不是把项目冻住。**
+Full step-by-step guide 👉 **[02 Quick start](docs/guide/en/02-quickstart.md)** · also: [03 Daily workflow](docs/guide/en/03-daily-workflow.md) · [04 Repo matrix](docs/guide/en/04-repo-matrix.md) · [05 Tools](docs/guide/en/05-tools.md) · [06 FAQ](docs/guide/en/06-faq.md). Diagrams are bilingual. Chinese templates live in `template/`.
 
-## 许可
+![Repo matrix](docs/images/04-repo-matrix.png)
 
-[MIT](LICENSE) —— 随便用、改、分发，保留版权声明即可。欢迎提 Issue 和 PR，也欢迎在 X 上 [@LangIdeas](https://x.com/LangIdeas) 分享你的用法。
+## License
+
+[MIT](LICENSE). Issues and PRs welcome. Tell me how you use it: [@LangIdeas](https://x.com/LangIdeas).
