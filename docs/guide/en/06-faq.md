@@ -24,7 +24,7 @@ I'd recommend it. A PR lets CI check everything automatically before merging, an
 No. Spikes ignore the soft defaults, so the code is usually messy. Once you've proven it works, go back to proposal mode and rewrite it properly on a `feat/` branch.
 
 **Q: Which License should I use for open source?**
-If you want others to use it freely: MIT. If you want to stop people from modifying it and using it in closed-source commercial products: AGPL. If you only want people to read the code but not copy or use it: that's source-available, not open source, so don't mix the two up when you talk about your project.
+If you want others to use it freely: MIT. If you want anyone who modifies it to publish their changes too (even when they only run it as a network service): AGPL. It doesn't forbid commercial use. If you only want people to read the code but not copy or use it: that's source-available, not open source, so don't mix the two up when you talk about your project.
 
 **Q: The public repo got an outside PR. What now?**
 Review it in the public repo → apply the changes by hand to the private main repo → release and export as usual. Don't develop directly in the public repo, or the two will drift apart.

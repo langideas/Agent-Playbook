@@ -31,7 +31,7 @@ cp -r /path/to/Agent-Playbook/template-en/. .
 git add . && git commit -m "chore: init from Agent-Playbook" && git push
 ```
 
-4. **Turn on the safety switches**: repo → Settings → Code security → turn on **Secret scanning** and **Push protection** (if the AI accidentally writes a secret key into the code, GitHub will block the push). ⚠️ Secret scanning on private repos is a paid feature (GitHub Secret Protection); on the free plan, make sure `.gitignore` covers `.env`. It's free on public repos
+4. **Turn on the safety switches**: repo → Settings → security settings (labelled Advanced Security or Code security) → turn on **Secret scanning** and **Push protection** (if the AI accidentally writes a secret key into the code, GitHub will block the push). ⚠️ Secret scanning on private repos is a paid feature (GitHub Secret Protection); on the free plan, make sure `.gitignore` covers `.env`. It's free on public repos
 5. **Protect the main branch**: Settings → Branches (or Rules → Rulesets) → add rules for `main`:
    - Require a pull request before merging (every change has to go through a PR)
    - Require status checks to pass (no merging unless CI passes; tick the specific checks after you set up CI in step 3)
@@ -170,7 +170,7 @@ git remote add origin https://github.com/<your-org>/xxx.git
 git push -u origin main && git tag v0.1.0 && git push --tags
 ```
 
-5. Pick a License for the public repo: MIT (permissive, anyone can use it) or AGPL (if someone modifies it and runs it as a service, they must open-source it too). If you only want people to read the code but not copy it, that's called source-available. Don't call it open source
+5. Pick a License for the public repo: MIT (permissive, anyone can use it) or AGPL (commercial use is allowed, but anyone who distributes a modified version or runs it as a network service must publish their modified source). If you only want people to read the code but not copy it, that's called source-available. Don't call it open source
 6. Review outside PRs in the public repo, then **merge them back into the private main repo by hand** and export again. Don't develop directly in the public repo
 
 > ⚠️ Never switch your private repo to public directly: old commits may contain secret keys and private code. To go public, create a new repo and export to it, or clean the history with `git filter-repo` first.
@@ -200,7 +200,7 @@ Version your datasets as `data-v1/`, `data-v2/`, and note which version is curre
 
 ## Step 7 (optional): Website and a repo for sharing what you learned
 
-- `xxx.github.io`: use GitHub Pages for a website or docs site
+- `<org-name>.github.io`: use GitHub Pages for a website or docs site (the repo must be named exactly this; you can also turn on Pages in any repo)
 - `xxx-ai-notes`: take the best parts of `ai/sessions/`, **scrub them** (remove secret keys, personal info, business details), and publish them to share what you've learned working with AI
 
 ---

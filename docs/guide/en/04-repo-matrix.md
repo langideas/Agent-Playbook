@@ -12,7 +12,7 @@ Create a GitHub Organization (the free plan lets you create unlimited private re
 | `xxx` | Public | Open-source modules, README, License, a trimmed ARCHITECTURE.md, public CHANGELOG | When you open-source |
 | `xxx-data` / R2 / S3 | Private | Full datasets, assets, large files | When data gets big |
 | `xxx-ai-notes` | Public | Selected, scrubbed lessons from working with AI | Optional |
-| `xxx.github.io` | Public | Website, docs site | Optional |
+| `<org-name>.github.io` | Public | Website, docs site | Optional |
 
 ## 2. Private main repo structure
 
@@ -79,7 +79,7 @@ Write this in `ARCHITECTURE.md` section 9:
 - Never switch a private repo to public directly. To go public, create a new repo and export to it, or clean the history with `git filter-repo`
 - Turn on Secret scanning and Push protection (free on public repos; private repos need the paid GitHub Secret Protection)
 - Set up `.gitignore` first: `.env`, `data/`, `*.db`, `target/`, `node_modules/`
-- Pick a License for the public repo: MIT (permissive) / AGPL (stops closed-source commercial use). Code people can read but not use is called source-available
+- Pick a License for the public repo: MIT (permissive) / AGPL (commercial use allowed, but modified versions that are distributed or run as a network service must publish their source). Code people can read but not use is called source-available
 
 ---
 

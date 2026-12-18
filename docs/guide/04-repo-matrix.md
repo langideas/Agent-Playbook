@@ -12,7 +12,7 @@
 | `xxx` | 公开 | 开源模块、README、License、删减版 ARCHITECTURE.md、公开 CHANGELOG | 要开源时 |
 | `xxx-data` / R2 / S3 | 私有 | 完整数据集、素材、大文件 | 数据大时 |
 | `xxx-ai-notes` | 公开 | 精选脱敏的 AI 协作经验 | 可选 |
-| `xxx.github.io` | 公开 | 官网、文档站 | 可选 |
+| `<Org名>.github.io` | 公开 | 官网、文档站 | 可选 |
 
 ## 2. 私有主仓结构
 
@@ -79,7 +79,7 @@ xxx-core/
 - 私有仓永不直接改成公开；要公开就新建仓导出，或用 `git filter-repo` 清洗历史
 - 开启 Secret scanning 和 Push protection（公开仓免费；私有仓需付费的 GitHub Secret Protection）
 - `.gitignore` 先写好：`.env`、`data/`、`*.db`、`target/`、`node_modules/`
-- 公开仓选好 License：MIT（宽松）/ AGPL（防止闭源商用）。只给看不给用的叫 source-available
+- 公开仓选好 License：MIT（宽松）/ AGPL（允许商用，但修改后分发或做成网络服务必须公开源码）。只给看不给用的叫 source-available
 
 ---
 

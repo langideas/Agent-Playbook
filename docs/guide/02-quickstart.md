@@ -31,7 +31,7 @@ cp -r /path/to/Agent-Playbook/template/. .
 git add . && git commit -m "chore: init from Agent-Playbook" && git push
 ```
 
-4. **打开安全开关**：仓库 → Settings → Code security → 开启 **Secret scanning** 和 **Push protection**（AI 不小心把密钥写进代码时，GitHub 会拦住推送）。⚠️ 私有仓库的密钥扫描属于付费功能（GitHub Secret Protection）；免费版先确保 `.gitignore` 包含 `.env`，公开仓则免费可用
+4. **打开安全开关**：仓库 → Settings → 安全设置（页面上叫 Advanced Security 或 Code security）→ 开启 **Secret scanning** 和 **Push protection**（AI 不小心把密钥写进代码时，GitHub 会拦住推送）。⚠️ 私有仓库的密钥扫描属于付费功能（GitHub Secret Protection）；免费版先确保 `.gitignore` 包含 `.env`，公开仓则免费可用
 5. **保护 main 分支**：Settings → Branches（或 Rules → Rulesets）→ 给 `main` 加规则：
    - Require a pull request before merging（必须走 PR）
    - Require status checks to pass（CI 不过不能合并，第 3 步配好 CI 后再勾选具体检查）
@@ -170,7 +170,7 @@ git remote add origin https://github.com/<你的Org>/xxx.git
 git push -u origin main && git tag v0.1.0 && git push --tags
 ```
 
-5. 公开仓选好 License：MIT（宽松，谁都能用）或 AGPL（别人改了做成服务也必须开源）。如果你只想让人看代码、不允许复制，那叫 source-available，不要写 open source
+5. 公开仓选好 License：MIT（宽松，谁都能用）或 AGPL（允许商用，但别人改了再分发或做成网络服务，必须公开修改后的源码）。如果你只想让人看代码、不允许复制，那叫 source-available，不要写 open source
 6. 外部 PR 在公开仓审核后，**手动合回私有主仓**，再导出，不要在公开仓直接开发
 
 > ⚠️ 永远不要把私有仓直接改成公开：历史提交里可能有密钥和私有代码。要公开就新建仓导出，或用 `git filter-repo` 清洗历史后再公开。
@@ -200,7 +200,7 @@ git add .gitattributes && git commit -m "chore: track data with lfs"
 
 ## 第 7 步（可选）：官网和经验分享仓
 
-- `xxx.github.io`：用 GitHub Pages 做官网或文档站
+- `<Org名>.github.io`：用 GitHub Pages 做官网或文档站（仓库名必须是这个格式；也可以在任意仓库开启 Pages）
 - `xxx-ai-notes`：把 `ai/sessions/` 里的精华**脱敏**（删掉密钥、私人信息、商业细节）后公开，分享你和 AI 协作的经验
 
 ---
