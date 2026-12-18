@@ -31,11 +31,14 @@ cp -r /path/to/Agent-Playbook/template/. .
 git add . && git commit -m "chore: init from Agent-Playbook" && git push
 ```
 
-4. **打开安全开关**：仓库 → Settings → Code security → 开启 **Secret scanning** 和 **Push protection**（AI 不小心把密钥写进代码时，GitHub 会拦住推送）
+4. **打开安全开关**：仓库 → Settings → Code security → 开启 **Secret scanning** 和 **Push protection**（AI 不小心把密钥写进代码时，GitHub 会拦住推送）。⚠️ 私有仓库的密钥扫描属于付费功能（GitHub Secret Protection）；免费版先确保 `.gitignore` 包含 `.env`，公开仓则免费可用
 5. **保护 main 分支**：Settings → Branches（或 Rules → Rulesets）→ 给 `main` 加规则：
    - Require a pull request before merging（必须走 PR）
    - Require status checks to pass（CI 不过不能合并，第 3 步配好 CI 后再勾选具体检查）
    - Block force pushes（禁止 force push）
+   - ⚠️ **注意**：私有仓库的分支保护是 GitHub 付费功能（Pro / Team 及以上）。免费 Org 的私有仓里这些规则不会生效（公开仓免费可用）。两个选择：
+     - 升级 Org 到 **GitHub Team**，规则才能强制执行（团队协作时推荐）
+     - 继续用免费版：靠约定执行——永远走 PR、不直推 main，`AGENTS.md` 和硬红线第 8 条已经写明“不直推 main”。CI 依然会在每个 PR 上运行，只是不能“拦住”合并，合并前自己确认 CI 全绿
 6. 检查 `.gitignore` 已包含：`.env`、`data/`、`*.db`、`node_modules/`、`target/`
 
 ✅ 完成标志：私有仓里能看到 `ARCHITECTURE.md`、`AGENTS.md`、`docs/`、`ai/` 等文件。

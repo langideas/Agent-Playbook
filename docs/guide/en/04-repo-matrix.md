@@ -77,7 +77,7 @@ Write this in `ARCHITECTURE.md` section 9:
 ## 7. Security basics
 
 - Never switch a private repo to public directly. To go public, create a new repo and export to it, or clean the history with `git filter-repo`
-- Turn on Secret scanning and Push protection
+- Turn on Secret scanning and Push protection (free on public repos; private repos need the paid GitHub Secret Protection)
 - Set up `.gitignore` first: `.env`, `data/`, `*.db`, `target/`, `node_modules/`
 - Pick a License for the public repo: MIT (permissive) / AGPL (stops closed-source commercial use). Code people can read but not use is called source-available
 

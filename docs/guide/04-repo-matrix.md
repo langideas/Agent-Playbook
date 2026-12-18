@@ -77,7 +77,7 @@ xxx-core/
 ## 7. 安全底线
 
 - 私有仓永不直接改成公开；要公开就新建仓导出，或用 `git filter-repo` 清洗历史
-- 开启 Secret scanning 和 Push protection
+- 开启 Secret scanning 和 Push protection（公开仓免费；私有仓需付费的 GitHub Secret Protection）
 - `.gitignore` 先写好：`.env`、`data/`、`*.db`、`target/`、`node_modules/`
 - 公开仓选好 License：MIT（宽松）/ AGPL（防止闭源商用）。只给看不给用的叫 source-available
 

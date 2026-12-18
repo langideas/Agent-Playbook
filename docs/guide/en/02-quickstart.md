@@ -31,11 +31,14 @@ cp -r /path/to/Agent-Playbook/template-en/. .
 git add . && git commit -m "chore: init from Agent-Playbook" && git push
 ```
 
-4. **Turn on the safety switches**: repo → Settings → Code security → turn on **Secret scanning** and **Push protection** (if the AI accidentally writes a secret key into the code, GitHub will block the push)
+4. **Turn on the safety switches**: repo → Settings → Code security → turn on **Secret scanning** and **Push protection** (if the AI accidentally writes a secret key into the code, GitHub will block the push). ⚠️ Secret scanning on private repos is a paid feature (GitHub Secret Protection); on the free plan, make sure `.gitignore` covers `.env`. It's free on public repos
 5. **Protect the main branch**: Settings → Branches (or Rules → Rulesets) → add rules for `main`:
    - Require a pull request before merging (every change has to go through a PR)
    - Require status checks to pass (no merging unless CI passes; tick the specific checks after you set up CI in step 3)
    - Block force pushes
+   - ⚠️ **Note**: branch protection on private repositories is a paid GitHub feature (Pro / Team and up). In a free organization these rules won't apply to a private repo (they do work on public repos). Two options:
+     - Upgrade the org to **GitHub Team** so the rules are enforced (recommended once you work with a team)
+     - Stay on the free plan and follow the rules by habit: always use a PR, never push to main directly, as `AGENTS.md` and hard red line #8 already say. CI still runs on every PR; it just can't block the merge, so check it's green before you merge
 6. Check that `.gitignore` includes: `.env`, `data/`, `*.db`, `node_modules/`, `target/`
 
 ✅ Done when: you can see `ARCHITECTURE.md`, `AGENTS.md`, `docs/`, `ai/`, and the other files in your private repo.
