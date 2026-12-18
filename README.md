@@ -33,6 +33,27 @@
 
 ---
 
+## 最快开局：把这段发给你的 AI Agent
+
+在新项目里，第一句话发下面这段（把最后一行换成你的想法）。Agent 会自己把模板复制进项目，规则变成项目里的文件，以后每次开工都会自动读取。
+
+> 只把图或链接发给 AI 是不够的：图是给人看的，链接它读完，下一个会话就忘了。
+
+```
+请先不要写任何业务代码。
+
+1. 克隆 https://github.com/langideas/Agent-Playbook，把里面 template/ 文件夹的全部内容（包括 . 开头的隐藏文件）复制到当前项目根目录，然后删掉克隆下来的临时文件夹。
+2. 读一遍该仓库的 docs/guide/02-quickstart.md，了解整套工作流程。
+3. 按 ai/prompts/00-init-architecture.md 的步骤，和我一起定架构、填写 ARCHITECTURE.md 和 AGENTS.md。
+4. 以后这个项目的所有开发都按 AGENTS.md 和 ARCHITECTURE.md 来。
+
+我的项目想法：<在这里写你的想法>
+```
+
+适用于能用终端的 Agent（Claude Code、Codex、Cursor 等）。网页版 AI 不能克隆仓库，就按下面的手动步骤来。
+
+---
+
 ## 快速开始（个人项目做完前 4 步就能开工）
 
 ![七步起步](docs/images/06-quick-start.png)

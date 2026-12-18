@@ -29,6 +29,25 @@ Every 3–5 features Clean-up pass: check the code for drift, and check the rule
 
 ![Propose first, then build](docs/images/03-propose-then-build.png)
 
+## Fastest start: send this to your AI agent
+
+In a new project, send this as your first message (replace the last line with your idea). The agent copies the template into your project, so the rules become files it reads at the start of every task.
+
+> Just showing the AI the diagrams or the link isn't enough: diagrams are for humans, and a link is forgotten by the next session.
+
+```
+Don't write any product code yet.
+
+1. Clone https://github.com/langideas/Agent-Playbook and copy everything in its template-en/ folder (including hidden files starting with .) into this project's root, then delete the cloned temp folder.
+2. Read docs/guide/en/02-quickstart.md in that repo to learn the whole workflow.
+3. Follow ai/prompts/00-init-architecture.md: work out the architecture with me and fill in ARCHITECTURE.md and AGENTS.md.
+4. From now on, all work on this project follows AGENTS.md and ARCHITECTURE.md.
+
+My project idea: <your idea here>
+```
+
+Works with agents that have a terminal (Claude Code, Codex, Cursor and similar). A web chat AI can't clone repos, so use the manual steps below.
+
 ## Quick start
 
 1. Copy everything in [`template-en/`](template-en/) into your new project's root.
