@@ -1,0 +1,86 @@
+# 04 Repo Matrix: One Private Main Repo + One-Way Export
+
+![Repo matrix](../../images/04-repo-matrix.png)
+
+## 1. What each repo is for
+
+Create a GitHub Organization (the free plan lets you create unlimited private repos) and put all your repos under that one Org.
+
+| Repo | Visibility | Contents | Required? |
+|---|---|---|---|
+| `xxx-core` | Private | All source code, all docs, AI notes. **The single source of truth** | ✅ |
+| `xxx` | Public | Open-source modules, README, License, a trimmed ARCHITECTURE.md, public CHANGELOG | When you open-source |
+| `xxx-data` / R2 / S3 | Private | Full datasets, assets, large files | When data gets big |
+| `xxx-ai-notes` | Public | Selected, scrubbed lessons from working with AI | Optional |
+| `xxx.github.io` | Public | Website, docs site | Optional |
+
+## 2. Private main repo structure
+
+```
+xxx-core/
+  ARCHITECTURE.md  AGENTS.md  CLAUDE.md  CHANGELOG.md
+  apps/                 runnable apps (web, api...)
+  packages/             reusable modules (open-source candidates)
+  features/_example/    Golden Path template
+  docs/arch/            architecture details
+  docs/specs/           feature specs
+  docs/VERSIONING.md    versioning rules
+  ai/prompts/           prompts
+  ai/sessions/          session notes
+  ai/decisions/         ADRs
+  data-sample/          sample data
+  scripts/export-public.sh
+  public-manifest.txt  .env.example  .gitignore
+```
+
+## 3. Public repo: one-way export
+
+**The rule: private → public, flowing one way only.** No development happens directly in the public repo.
+
+1. `public-manifest.txt` is a whitelist of paths that can be made public
+2. When you create a tag, run `scripts/export-public.sh` (or set up GitHub Actions to run it automatically) to sync to the public repo, using the same version number
+3. Outside contributors' PRs are reviewed in the public repo, then **merged back into the private main repo by hand**, and exported again
+
+**Another option: Open Core**
+Develop the open-source modules directly in the public repo, and have the private repo pull them in as a submodule or package dependency, pinned to a version. This suits cases where the open-source part is very independent and gets lots of community contributions.
+
+| | One-way export | Open Core |
+|---|---|---|
+| Best for | Just starting out, working solo, small open-source part | Independent open-source modules, many outside contributions |
+| Pros | Simple, only one source of truth to maintain | Community PRs merge directly |
+| Costs | Outside PRs must be merged back by hand | Each repo manages its own versions |
+
+## 4. What can be public and what can't
+
+Write this in `ARCHITECTURE.md` section 9:
+
+| Can be public | Private only |
+|---|---|
+| `packages/core`, `packages/shared` | Business logic in `apps/api` |
+| `docs/` (trimmed ARCHITECTURE.md) | Raw notes in `ai/sessions/` |
+| `data-sample/` | Full datasets |
+| | Deployment config, `.env` |
+
+## 5. Data
+
+- Keep it out of plain git: GitHub recommends repos stay under 1 GB, and single files over 100 MB are rejected
+- Up to a few GB: private repo + Git LFS (free tier: 10 GiB storage + 10 GiB bandwidth per month)
+- Bigger: Cloudflare R2 / AWS S3, with the repo storing only a download script and the data version number
+- Version datasets as `data-vN/`; the public repo only gets `data-sample/`
+
+## 6. AI session notes
+
+- Raw notes go only in `ai/sessions/`, following the template: goal → prompt → plan → my changes → result/pitfalls
+- When something changes the architecture, write an ADR as well
+- Scrub the best parts and publish them in a public `docs/ai-journey/` or `xxx-ai-notes`
+
+## 7. Security basics
+
+- Never switch a private repo to public directly. To go public, create a new repo and export to it, or clean the history with `git filter-repo`
+- Turn on Secret scanning and Push protection
+- Set up `.gitignore` first: `.env`, `data/`, `*.db`, `target/`, `node_modules/`
+- Pick a License for the public repo: MIT (permissive) / AGPL (stops closed-source commercial use). Code people can read but not use is called source-available
+
+---
+
+Next 👉 [05 Tools](05-tools.md)

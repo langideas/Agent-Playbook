@@ -1,0 +1,15 @@
+# 合并到 main 后自动维护“发版 PR”（版本号 + CHANGELOG），合并发版 PR 即打 tag 并发 Release。
+name: release-please
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+  pull-requests: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: googleapis/release-please-action@v4
+        with:
+          release-type: simple   # 按项目类型改：node / rust / python / simple

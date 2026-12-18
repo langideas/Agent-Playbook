@@ -1,0 +1,86 @@
+# 04 仓库矩阵：私有主仓 + 单向导出
+
+![仓库矩阵](../images/04-repo-matrix.png)
+
+## 1. 仓库分工
+
+建一个 GitHub Organization（免费版可以建无限个私有仓库），所有仓库放在同一个 Org 下。
+
+| 仓库 | 可见性 | 内容 | 必需？ |
+|---|---|---|---|
+| `xxx-core` | 私有 | 完整源代码、全部文档、AI 记录。**唯一真源** | ✅ |
+| `xxx` | 公开 | 开源模块、README、License、删减版 ARCHITECTURE.md、公开 CHANGELOG | 要开源时 |
+| `xxx-data` / R2 / S3 | 私有 | 完整数据集、素材、大文件 | 数据大时 |
+| `xxx-ai-notes` | 公开 | 精选脱敏的 AI 协作经验 | 可选 |
+| `xxx.github.io` | 公开 | 官网、文档站 | 可选 |
+
+## 2. 私有主仓结构
+
+```
+xxx-core/
+  ARCHITECTURE.md  AGENTS.md  CLAUDE.md  CHANGELOG.md
+  apps/                 可运行应用（web、api……）
+  packages/             可复用模块（开源候选）
+  features/_example/    Golden Path 样板
+  docs/arch/            架构细节
+  docs/specs/           功能规格
+  docs/VERSIONING.md    版本规则
+  ai/prompts/           提示词
+  ai/sessions/          会话记录
+  ai/decisions/         ADR
+  data-sample/          样例数据
+  scripts/export-public.sh
+  public-manifest.txt  .env.example  .gitignore
+```
+
+## 3. 公开仓：单向导出
+
+**原则：私有 → 公开，单向流动。** 公开仓不直接开发。
+
+1. `public-manifest.txt` 白名单列出可公开的路径
+2. 打 tag 时运行 `scripts/export-public.sh`（或配 GitHub Actions 自动跑），同步到公开仓，使用同一个版本号
+3. 外部贡献者的 PR 在公开仓审核，然后**手动合回私有主仓**，再导出
+
+**另一种选择：Open Core**
+开源模块直接在公开仓开发，私有仓通过 submodule 或包依赖引用，并锁定版本。适合开源部分很独立、社区贡献多的情况。
+
+| | 单向导出 | Open Core |
+|---|---|---|
+| 适合 | 刚开始、一个人、开源部分少 | 开源模块独立、外部贡献多 |
+| 优点 | 简单，只维护一个真源 | 社区 PR 直接合并 |
+| 代价 | 外部 PR 要手动合回 | 两个仓库各自管版本 |
+
+## 4. 什么能公开、什么不能
+
+写在 `ARCHITECTURE.md` 第 9 节：
+
+| 可公开 | 仅私有 |
+|---|---|
+| `packages/core`、`packages/shared` | `apps/api` 里的商业逻辑 |
+| `docs/`（删减版 ARCHITECTURE.md） | `ai/sessions/` 原始记录 |
+| `data-sample/` | 完整数据集 |
+| | 部署配置、`.env` |
+
+## 5. 数据
+
+- 不进普通 git：GitHub 建议仓库 1 GB 内，单文件超过 100 MB 会被拒绝
+- 几 GB 以内：私有仓 + Git LFS（免费额度 10 GiB 存储 + 每月 10 GiB 流量）
+- 更大：Cloudflare R2 / AWS S3，仓库只存下载脚本和数据版本号
+- 数据集按 `data-vN/` 分版本；公开仓只放 `data-sample/`
+
+## 6. AI 交互记录
+
+- 原始记录只进 `ai/sessions/`，按模板写：目标 → 提示词 → 方案 → 我的修改 → 结果/坑
+- 产生架构变更时同步写 ADR
+- 精华脱敏后放公开的 `docs/ai-journey/` 或 `xxx-ai-notes`
+
+## 7. 安全底线
+
+- 私有仓永不直接改成公开；要公开就新建仓导出，或用 `git filter-repo` 清洗历史
+- 开启 Secret scanning 和 Push protection
+- `.gitignore` 先写好：`.env`、`data/`、`*.db`、`target/`、`node_modules/`
+- 公开仓选好 License：MIT（宽松）/ AGPL（防止闭源商用）。只给看不给用的叫 source-available
+
+---
+
+下一步 👉 [05 工具接入](05-tools.md)

@@ -1,0 +1,15 @@
+# After merges to main, automatically maintains a "release PR" (version number + CHANGELOG). Merging the release PR tags the version and publishes a Release.
+name: release-please
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+  pull-requests: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: googleapis/release-please-action@v4
+        with:
+          release-type: simple   # change to match your project type: node / rust / python / simple

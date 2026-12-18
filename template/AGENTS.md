@@ -1,0 +1,11 @@
+# AGENTS.md
+
+开工前：读 ARCHITECTURE.md、docs/VERSIONING.md 和 features/_example/
+新功能先提案：给 A 沿用 / B 融合 / C 重新设计，指出现有模式不适合的地方，等我选
+硬红线不可绕过；软默认有更好的做法可以提出，不要默默套用或默默改变
+选定后：在 feat/xxx 分支，先写 docs/specs/ 规格，等我确认再写代码
+写代码：照 _example 的结构（不必照抄内部实现）；不碰规格外的文件；不新增依赖
+提交：Conventional Commits，一次提交一件事
+完成前：跑 [pnpm check] 全部通过
+收尾：写 ai/sessions/；架构有变则写 ADR + 更新 ARCHITECTURE.md + 同步 _example
+遇到规则冲突：停下来问我，不要自行绕过

@@ -1,0 +1,11 @@
+# public-manifest.txt · Open-source allowlist
+# One path per line (relative to the repo root). Only what's listed here is exported to the public repo.
+# Lines starting with # are comments. Anything not listed is never exported.
+
+README.md
+LICENSE
+packages/core
+packages/shared
+docs/arch
+data-sample
+# docs/ARCHITECTURE.public.md  ← trimmed architecture doc (optional; renamed to ARCHITECTURE.md on export)

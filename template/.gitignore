@@ -1,0 +1,21 @@
+# 密钥与本地配置
+.env
+.env.*
+!.env.example
+
+# 数据（完整数据放 LFS 或对象存储）
+data/
+*.db
+*.sqlite
+
+# 依赖与构建产物
+node_modules/
+target/
+dist/
+build/
+.next/
+
+# 系统与编辑器
+.DS_Store
+.idea/
+.vscode/

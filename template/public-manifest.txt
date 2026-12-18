@@ -1,0 +1,11 @@
+# public-manifest.txt · 开源白名单
+# 一行一个路径（相对仓库根目录）。只有这里列出的内容会被导出到公开仓。
+# 以 # 开头的是注释。没列出的一律不导出。
+
+README.md
+LICENSE
+packages/core
+packages/shared
+docs/arch
+data-sample
+# docs/ARCHITECTURE.public.md  ← 删减版架构文档（可选，导出时改名为 ARCHITECTURE.md）

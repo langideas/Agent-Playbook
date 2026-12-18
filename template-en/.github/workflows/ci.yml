@@ -1,0 +1,28 @@
+# CI skeleton: following the "Machine-enforced checklist" in ARCHITECTURE.md section 8, have the AI replace each TODO with this project's real commands.
+name: ci
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      # TODO: install the runtime (Node / Rust / Python...) and dependencies
+      - name: Types & lint        # types and code style
+        run: echo "TODO e.g. pnpm tsc --noEmit && pnpm eslint ."
+      - name: Module boundaries   # module boundaries
+        run: echo "TODO e.g. pnpm depcruise apps packages"
+      - name: Dependency audit    # dependency allowlist
+        run: echo "TODO e.g. node scripts/check-deps.js"
+      - name: Dead code           # dead code and unused dependencies
+        run: echo "TODO e.g. pnpm knip"
+      - name: Tests               # unit + contract + smoke tests
+        run: echo "TODO e.g. pnpm test"
+      - name: Commit messages     # commit message format
+        if: github.event_name == 'pull_request'
+        run: echo "TODO e.g. npx commitlint --from ${{ github.event.pull_request.base.sha }} --to HEAD"

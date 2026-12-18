@@ -1,0 +1,21 @@
+# Secrets and local config
+.env
+.env.*
+!.env.example
+
+# Data (keep full datasets in LFS or object storage)
+data/
+*.db
+*.sqlite
+
+# Dependencies and build output
+node_modules/
+target/
+dist/
+build/
+.next/
+
+# OS and editor files
+.DS_Store
+.idea/
+.vscode/

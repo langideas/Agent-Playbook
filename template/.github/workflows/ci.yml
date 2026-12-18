@@ -1,0 +1,28 @@
+# CI 骨架：按 ARCHITECTURE.md 第 8 节“机器强制清单”，让 AI 把 TODO 换成本项目真实命令。
+name: ci
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      # TODO: 安装运行环境（Node / Rust / Python……）和依赖
+      - name: Types & lint        # 类型与风格
+        run: echo "TODO e.g. pnpm tsc --noEmit && pnpm eslint ."
+      - name: Module boundaries   # 模块边界
+        run: echo "TODO e.g. pnpm depcruise apps packages"
+      - name: Dependency audit    # 依赖白名单
+        run: echo "TODO e.g. node scripts/check-deps.js"
+      - name: Dead code           # 死代码与无用依赖
+        run: echo "TODO e.g. pnpm knip"
+      - name: Tests               # 单元 + 契约 + 冒烟测试
+        run: echo "TODO e.g. pnpm test"
+      - name: Commit messages     # 提交格式
+        if: github.event_name == 'pull_request'
+        run: echo "TODO e.g. npx commitlint --from ${{ github.event.pull_request.base.sha }} --to HEAD"
