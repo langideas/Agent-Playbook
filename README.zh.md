@@ -82,6 +82,7 @@ Agent-Playbook/
 │   │   ├── 06-faq.md               常见问题
 │   │   ├── 07-team.md              团队协作：拉成员一起开发
 │   │   └── en/                     英文版教程
+│   ├── ai-journey/                 实战记录：按教程真正跑一遍遇到的问题
 │   └── images/                     说明图
 ├── template-en/                    英文版模板
 └── template/                       ← 复制到你的项目里（中文版）

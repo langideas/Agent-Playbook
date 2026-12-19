@@ -55,7 +55,7 @@ Works with agents that have a terminal (Claude Code, Codex, Cursor and similar).
 3. Have the AI build one tiny feature in `features/_example/` and set up CI checks.
 4. For every new feature: send the [propose prompt](template-en/ai/prompts/01-propose.md), pick an option, then open a fresh session with the [build prompt](template-en/ai/prompts/02-build.md).
 
-Full step-by-step guide 👉 **[02 Quick start](docs/guide/en/02-quickstart.md)** · also: [03 Daily workflow](docs/guide/en/03-daily-workflow.md) · [04 Repo matrix](docs/guide/en/04-repo-matrix.md) · [05 Tools](docs/guide/en/05-tools.md) · [06 FAQ](docs/guide/en/06-faq.md) · [07 Teams](docs/guide/en/07-team.md). Diagrams are bilingual. Chinese templates live in `template/`.
+Full step-by-step guide 👉 **[02 Quick start](docs/guide/en/02-quickstart.md)** · also: [03 Daily workflow](docs/guide/en/03-daily-workflow.md) · [04 Repo matrix](docs/guide/en/04-repo-matrix.md) · [05 Tools](docs/guide/en/05-tools.md) · [06 FAQ](docs/guide/en/06-faq.md) · [07 Teams](docs/guide/en/07-team.md) · [Field notes](docs/ai-journey/en/2026-12-19-ordbox-field-test.md). Diagrams are bilingual. Chinese templates live in `template/`.
 
 ![Repo matrix](docs/images/04-repo-matrix.png)
 

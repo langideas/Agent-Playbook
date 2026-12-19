@@ -98,4 +98,4 @@ Issue → 认领 → A/B/C 提案 → 你选 → feat 分支 → 规格 → 你�
 
 ---
 
-回到 👉 [README](../../README.zh.md)
+实战记录 👉 [按教程真正跑一遍（2026-12-19）](../ai-journey/2026-12-19-ordbox-field-test.md) · 回到 👉 [README](../../README.zh.md)

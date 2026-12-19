@@ -98,4 +98,4 @@ Issue → claim → A/B/C proposal → you pick → feat branch → spec → you
 
 ---
 
-Back to 👉 [README](../../../README.md)
+Field notes 👉 [Running the guide for real (2026-12-19)](../../ai-journey/en/2026-12-19-ordbox-field-test.md) · Back to 👉 [README](../../../README.md)
