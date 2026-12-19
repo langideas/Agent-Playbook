@@ -114,10 +114,12 @@ public-manifest.txt  .env.example
 - 提交格式：commitlint（见 VERSIONING.md）
 - 大版本前：浸泡测试 30–60 分钟（内存、错误率）
 
-## 9. 开源边界
+## 9. 仓库矩阵与开源边界
+- 仓库（同一个 GitHub Organization 下）：`xxx-core` 私有主仓，唯一真源 · [`xxx` 公开仓 / `xxx-data` / `xxx-ai-notes` / `<Org名>.github.io`：需要 / 以后再建]
+- 流向：私有 → 公开，单向导出；公开仓不直接开发
 - 可公开：`packages/core`、`packages/shared`、`docs/`、`data-sample/`
 - 仅私有：`apps/api` 商业逻辑、`ai/sessions/` 原始记录、完整数据、部署配置
-- 导出清单：`public-manifest.txt`（公开仓收到删减版 ARCHITECTURE.md）
+- 导出清单：`public-manifest.txt`（公开仓收到删减版 ARCHITECTURE.md：只留开源模块的架构和贡献规则，去掉商业逻辑、部署细节、私有模块）
 
 ## 10. 路线图
 - [ ] v0.1 MVP：[功能 A、B]

@@ -33,11 +33,21 @@ xxx-core/
   public-manifest.txt  .env.example  .gitignore
 ```
 
+### How the three files split the work
+
+| File | What it covers |
+|---|---|
+| `ARCHITECTURE.md` | **What the system is**: overview, locked tech stack, modules and dependency direction, folder conventions, data model, dev rules, AI workflow, open-source boundary, roadmap, tech debt |
+| `AGENTS.md` | **How the AI works**: a few lines, like "read ARCHITECTURE.md first; plan before changing code; run checks before committing". Claude Code's `CLAUDE.md` and Cursor's rules file just point to it (see [05](05-tools.md)) |
+| `ai/decisions/` | **Why it is this way**: every stack or architecture change gets a decision record (ADR) first, then ARCHITECTURE.md is updated |
+
+When a request conflicts with ARCHITECTURE.md, the AI raises the conflict first and never changes the architecture on its own.
+
 ## 3. Public repo: one-way export
 
 **The rule: private → public, flowing one way only.** No development happens directly in the public repo.
 
-1. `public-manifest.txt` is a whitelist of paths that can be made public
+1. `public-manifest.txt` is a whitelist of paths that can be made public (including a trimmed ARCHITECTURE.md: only the open modules' architecture and contribution rules, without business logic, deployment details, or private modules)
 2. When you create a tag, run `scripts/export-public.sh` (or set up GitHub Actions to run it automatically) to sync to the public repo, using the same version number
 3. Outside contributors' PRs are reviewed in the public repo, then **merged back into the private main repo by hand**, and exported again
 
@@ -70,8 +80,8 @@ Write this in `ARCHITECTURE.md` section 9:
 
 ## 6. AI session notes
 
-- Raw notes go only in `ai/sessions/`, following the template: goal → prompt → plan → my changes → result/pitfalls
-- When something changes the architecture, write an ADR as well
+- Raw notes go only in `ai/sessions/`, following the template: goal → key prompts → AI's plan → what I changed → result/pitfalls
+- When a session changes the architecture, write an ADR and update ARCHITECTURE.md
 - Scrub the best parts and publish them in a public `docs/ai-journey/` or `xxx-ai-notes`
 
 ## 7. Security basics

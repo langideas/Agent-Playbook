@@ -114,10 +114,12 @@ public-manifest.txt  .env.example
 - Commit format: commitlint (see VERSIONING.md)
 - Before a major release: soak test for 30–60 minutes (memory, error rate)
 
-## 9. Open-source boundary
+## 9. Repo matrix and open-source boundary
+- Repos (in one GitHub Organization): `xxx-core` private main repo, single source of truth · [`xxx` public repo / `xxx-data` / `xxx-ai-notes` / `<org>.github.io`: needed / later]
+- Flow: private → public, one-way export; no development in the public repo
 - Can be public: `packages/core`, `packages/shared`, `docs/`, `data-sample/`
 - Private only: business logic in `apps/api`, raw `ai/sessions/` logs, full data, deployment config
-- Export list: `public-manifest.txt` (the public repo gets a trimmed ARCHITECTURE.md)
+- Export list: `public-manifest.txt` (the public repo gets a trimmed ARCHITECTURE.md: only the open modules' architecture and contribution rules, without business logic, deployment details, or private modules)
 
 ## 10. Roadmap
 - [ ] v0.1 MVP: [Features A, B]

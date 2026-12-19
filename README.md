@@ -39,8 +39,8 @@ In a new project, send this as your first message (replace the last line with yo
 Don't write any product code yet.
 
 1. Clone https://github.com/langideas/Agent-Playbook and copy everything in its template-en/ folder (including hidden files starting with .) into this project's root, then delete the cloned temp folder.
-2. Read docs/guide/en/02-quickstart.md in that repo to learn the whole workflow.
-3. Follow ai/prompts/00-init-architecture.md: work out the architecture with me and fill in ARCHITECTURE.md and AGENTS.md.
+2. Read docs/guide/en/02-quickstart.md and docs/guide/en/04-repo-matrix.md in that repo to learn the whole workflow and the repo matrix (this project is the private main repo, xxx-core).
+3. Follow ai/prompts/00-init-architecture.md: work out the architecture and which repos we need with me, and fill in ARCHITECTURE.md and AGENTS.md.
 4. From now on, all work on this project follows AGENTS.md and ARCHITECTURE.md.
 
 My project idea: <your idea here>

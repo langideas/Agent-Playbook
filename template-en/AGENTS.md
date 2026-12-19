@@ -8,4 +8,5 @@ Writing code: follow the structure of _example (no need to copy its internals); 
 Commits: Conventional Commits, one thing per commit
 Before finishing: run [pnpm check] and make sure everything passes
 Wrap-up: write ai/sessions/; if the architecture changed, write an ADR + update ARCHITECTURE.md + sync _example
+Repos: develop only in the private main repo xxx-core; the public repo is updated only via scripts/export-public.sh; full data never goes into git, commit only data-sample/
 If rules conflict: stop and ask me — don't work around them on your own

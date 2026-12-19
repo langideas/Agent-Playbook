@@ -8,4 +8,5 @@
 提交：Conventional Commits，一次提交一件事
 完成前：跑 [pnpm check] 全部通过
 收尾：写 ai/sessions/；架构有变则写 ADR + 更新 ARCHITECTURE.md + 同步 _example
+仓库：只在私有主仓 xxx-core 开发，公开仓只靠 scripts/export-public.sh 导出；完整数据不进 git，只提交 data-sample/
 遇到规则冲突：停下来问我，不要自行绕过

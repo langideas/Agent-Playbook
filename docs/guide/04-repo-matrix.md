@@ -33,11 +33,21 @@ xxx-core/
   public-manifest.txt  .env.example  .gitignore
 ```
 
+### 三份文件怎么分工
+
+| 文件 | 管什么 |
+|---|---|
+| `ARCHITECTURE.md` | **系统是什么**：项目概述、锁定的技术栈、模块划分和依赖方向、目录约定、数据模型、开发规则、AI 工作流程、开源边界、路线图、技术债 |
+| `AGENTS.md` | **AI 怎么干活**：几行就够，比如“先读 ARCHITECTURE.md；先出计划再改代码；提交前跑检查”。Claude Code 的 `CLAUDE.md`、Cursor 的规则文件都只指向它（见 [05](05-tools.md)） |
+| `ai/decisions/` | **为什么这样**：每次改技术栈或架构，先写决策记录（ADR），再更新 ARCHITECTURE.md |
+
+需求和 ARCHITECTURE.md 冲突时，AI 先把冲突提出来，不自己改架构。
+
 ## 3. 公开仓：单向导出
 
 **原则：私有 → 公开，单向流动。** 公开仓不直接开发。
 
-1. `public-manifest.txt` 白名单列出可公开的路径
+1. `public-manifest.txt` 白名单列出可公开的路径（含删减版 ARCHITECTURE.md：只留开源模块的架构和贡献规则，去掉商业逻辑、部署细节、私有模块）
 2. 打 tag 时运行 `scripts/export-public.sh`（或配 GitHub Actions 自动跑），同步到公开仓，使用同一个版本号
 3. 外部贡献者的 PR 在公开仓审核，然后**手动合回私有主仓**，再导出
 
@@ -70,8 +80,8 @@ xxx-core/
 
 ## 6. AI 交互记录
 
-- 原始记录只进 `ai/sessions/`，按模板写：目标 → 提示词 → 方案 → 我的修改 → 结果/坑
-- 产生架构变更时同步写 ADR
+- 原始记录只进 `ai/sessions/`，按模板写：目标 → 关键提示词 → AI 方案 → 我改了什么 → 结果/坑
+- 会话中产生架构变更时，同步写 ADR 并更新 ARCHITECTURE.md
 - 精华脱敏后放公开的 `docs/ai-journey/` 或 `xxx-ai-notes`
 
 ## 7. 安全底线

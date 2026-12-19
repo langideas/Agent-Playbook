@@ -43,8 +43,8 @@
 请先不要写任何业务代码。
 
 1. 克隆 https://github.com/langideas/Agent-Playbook，把里面 template/ 文件夹的全部内容（包括 . 开头的隐藏文件）复制到当前项目根目录，然后删掉克隆下来的临时文件夹。
-2. 读一遍该仓库的 docs/guide/02-quickstart.md，了解整套工作流程。
-3. 按 ai/prompts/00-init-architecture.md 的步骤，和我一起定架构、填写 ARCHITECTURE.md 和 AGENTS.md。
+2. 读一遍该仓库的 docs/guide/02-quickstart.md 和 docs/guide/04-repo-matrix.md，了解整套工作流程和仓库矩阵（当前项目就是私有主仓 xxx-core）。
+3. 按 ai/prompts/00-init-architecture.md 的步骤，和我一起定架构、规划需要哪些仓库，填写 ARCHITECTURE.md 和 AGENTS.md。
 4. 以后这个项目的所有开发都按 AGENTS.md 和 ARCHITECTURE.md 来。
 
 我的项目想法：<在这里写你的想法>
