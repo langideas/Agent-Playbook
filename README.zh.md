@@ -1,5 +1,7 @@
 # Agent Playbook · Agent 操作指南
 
+[![License: MIT](https://img.shields.io/badge/license-MIT-yellow)](LICENSE) [![Companion: OrdCat](https://img.shields.io/badge/companion-OrdCat-blue)](https://github.com/langideas/OrdCat) [![X: @LangIdeas](https://img.shields.io/badge/X-%40LangIdeas-black?logo=x)](https://x.com/LangIdeas)
+
 > 让 AI 守住架构，又不扼杀好点子。
 
 [English](README.md) · 中文
