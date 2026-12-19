@@ -18,9 +18,13 @@
 
 ## Step 1: Create an Organization and a private main repo
 
+> If you start with the "send this to your AI agent" message in the README, the agent first settles the architecture in a local folder (step 2), then does this step and pushes the files. Either order works.
+
 **Why**: The free Organization plan lets you create unlimited private repos. Later your public repo, data repo, and website can all live under the same Org, so the whole matrix is easy to see at a glance.
 
 1. Click your avatar in the top right of GitHub → **Your organizations** → **New organization** → choose **Free**
+   - Naming: one Org per product, named after the brand; every repo starts with the product name (`xxx-core`, `xxx`, `xxx-data`...). Check the names aren't taken on GitHub first
+   - If an AI agent works on GitHub for you, give its GitHub tool access to the new Org once it exists, or it can't push
 2. In the Org, create a new repo called `xxx-core` and set visibility to **Private** (replace `xxx` with your project name)
 3. Clone it to your computer, then copy **every file in this guide's `template-en/` folder (including hidden files that start with `.`)** into it:
 
@@ -40,6 +44,8 @@ git add . && git commit -m "chore: init from Agent-Playbook" && git push
      - Upgrade the org to **GitHub Team** so the rules are enforced (recommended once you work with a team)
      - Stay on the free plan and follow the rules by habit: always use a PR, never push to main directly, as `AGENTS.md` and hard red line #8 already say. CI still runs on every PR; it just can't block the merge, so check it's green before you merge
 6. Check that `.gitignore` includes: `.env`, `data/`, `*.db`, `node_modules/`, `target/`
+
+> 💡 Solo: create only `xxx-core` for now, and the other repos in steps 5–7 when you need them. With a team: create the whole matrix now, each repo with a README saying what goes there and who can push, so members know where to push.
 
 ✅ Done when: you can see `ARCHITECTURE.md`, `AGENTS.md`, `docs/`, `ai/`, and the other files in your private repo.
 

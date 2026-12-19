@@ -40,7 +40,7 @@ Don't write any product code yet.
 
 1. Clone https://github.com/langideas/Agent-Playbook and copy everything in its template-en/ folder (including hidden files starting with .) into this project's root, then delete the cloned temp folder.
 2. Read docs/guide/en/02-quickstart.md and docs/guide/en/04-repo-matrix.md in that repo to learn the whole workflow and the repo matrix (this project is the private main repo, xxx-core).
-3. Follow ai/prompts/00-init-architecture.md: work out the architecture and which repos we need with me, and fill in ARCHITECTURE.md and AGENTS.md.
+3. Follow ai/prompts/00-init-architecture.md: first work out the architecture with me in this folder and fill in ARCHITECTURE.md and AGENTS.md, then plan the repo matrix; wait for me to confirm names before creating the Org or any repo.
 4. From now on, all work on this project follows AGENTS.md and ARCHITECTURE.md.
 
 My project idea: <your idea here>
@@ -55,7 +55,7 @@ Works with agents that have a terminal (Claude Code, Codex, Cursor and similar).
 3. Have the AI build one tiny feature in `features/_example/` and set up CI checks.
 4. For every new feature: send the [propose prompt](template-en/ai/prompts/01-propose.md), pick an option, then open a fresh session with the [build prompt](template-en/ai/prompts/02-build.md).
 
-Full step-by-step guide 👉 **[02 Quick start](docs/guide/en/02-quickstart.md)** · also: [03 Daily workflow](docs/guide/en/03-daily-workflow.md) · [04 Repo matrix](docs/guide/en/04-repo-matrix.md) · [05 Tools](docs/guide/en/05-tools.md) · [06 FAQ](docs/guide/en/06-faq.md). Diagrams are bilingual. Chinese templates live in `template/`.
+Full step-by-step guide 👉 **[02 Quick start](docs/guide/en/02-quickstart.md)** · also: [03 Daily workflow](docs/guide/en/03-daily-workflow.md) · [04 Repo matrix](docs/guide/en/04-repo-matrix.md) · [05 Tools](docs/guide/en/05-tools.md) · [06 FAQ](docs/guide/en/06-faq.md) · [07 Teams](docs/guide/en/07-team.md). Diagrams are bilingual. Chinese templates live in `template/`.
 
 ![Repo matrix](docs/images/04-repo-matrix.png)
 

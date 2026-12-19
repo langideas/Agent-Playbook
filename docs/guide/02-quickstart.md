@@ -18,9 +18,13 @@
 
 ## 第 1 步：建 Organization 和私有主仓
 
+> 用 README 里“发给 AI Agent 的一段话”开工时，Agent 会先在本地文件夹定架构（第 2 步），定完再做这一步，然后把文件推上去。两种顺序都可以。
+
 **为什么**：Organization 免费版可以建无限个私有仓库，以后公开仓、数据仓、官网都放在同一个 Org 下，矩阵一目了然。
 
 1. GitHub 右上角头像 → **Your organizations** → **New organization** → 选 **Free**
+   - 起名：一个产品一个 Org，用品牌名；仓库统一用产品名做前缀（`xxx-core`、`xxx`、`xxx-data`……）。名字先在 GitHub 上确认没被占用
+   - 如果让 AI Agent 帮你操作 GitHub，建好 Org 后记得给它的 GitHub 工具加上这个 Org 的权限，否则它推不上去
 2. 在 Org 里新建仓库 `xxx-core`，可见性选 **Private**（`xxx` 换成你的项目名）
 3. 克隆到本地，把本指南的 `template/` 里**所有文件（包括 `.` 开头的隐藏文件）**复制进去：
 
@@ -40,6 +44,8 @@ git add . && git commit -m "chore: init from Agent-Playbook" && git push
      - 升级 Org 到 **GitHub Team**，规则才能强制执行（团队协作时推荐）
      - 继续用免费版：靠约定执行——永远走 PR、不直推 main，`AGENTS.md` 和硬红线第 8 条已经写明“不直推 main”。CI 依然会在每个 PR 上运行，只是不能“拦住”合并，合并前自己确认 CI 全绿
 6. 检查 `.gitignore` 已包含：`.env`、`data/`、`*.db`、`node_modules/`、`target/`
+
+> 💡 一个人做：先只建 `xxx-core`，其他仓到第 5–7 步需要时再建。有团队：现在就把矩阵一次建齐，每个仓放一份 README 写清“这里放什么、谁能推”，成员一看就知道往哪推。
 
 ✅ 完成标志：私有仓里能看到 `ARCHITECTURE.md`、`AGENTS.md`、`docs/`、`ai/` 等文件。
 

@@ -3,7 +3,7 @@
 Before starting: read ARCHITECTURE.md, docs/VERSIONING.md and features/_example/
 New features start with a proposal: give A Keep / B Blend / C Redesign, point out where existing patterns don't fit, and wait for me to choose
 Hard red lines can never be bypassed; for soft defaults, if you see a better way, propose it — don't silently follow or silently change them
-Once chosen: on a feat/xxx branch, write the docs/specs/ spec first, and wait for my confirmation before writing code
+Once chosen: on a feat/xxx branch, write the docs/specs/ spec first, and wait for my confirmation before writing code (small things like text edits or small bug fixes can skip the proposal and spec and go straight to a PR on a docs/ or fix/ branch; ask me first)
 Writing code: follow the structure of _example (no need to copy its internals); don't touch files outside the spec; don't add dependencies
 Commits: Conventional Commits, one thing per commit
 Before finishing: run [pnpm check] and make sure everything passes

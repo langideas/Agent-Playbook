@@ -14,6 +14,10 @@ Create a GitHub Organization (the free plan lets you create unlimited private re
 | `xxx-ai-notes` | Public | Selected, scrubbed lessons from working with AI | Optional |
 | `<org-name>.github.io` | Public | Website, docs site | Optional |
 
+**Naming**: one Org per product, named after the brand; every repo starts with the product name. You can put several products in one Org, but a free Org's Actions minutes (about 2,000 a month) are shared by all its private repos, so separate Orgs are the better default.
+
+**When to create them**: solo, create each repo when the "Required?" column says you need it; with a team, create them all at once, each with a README saying what goes there and who can push.
+
 ## 2. Private main repo structure
 
 ```

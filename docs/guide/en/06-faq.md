@@ -31,3 +31,7 @@ Review it in the public repo → apply the changes by hand to the private main r
 
 **Q: Can I use this guide in my commercial project?**
 Yes. It's MIT licensed, so use it however you like.
+
+---
+
+Next 👉 [07 Working as a team](07-team.md)
