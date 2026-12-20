@@ -61,6 +61,8 @@ git switch -c spike/new-render-engine
 - Spike branches are **never merged**
 - If the idea works → go back to proposal mode and rewrite it properly on a `feat/` branch
 - If it needs an architecture change → write an ADR
+- Working solo: just tell the agent "this is a spike"; no Issue needed
+- Working as a team: open an Issue first with the questions to answer, the pass criteria and a time limit, and start once the owner approves; when done, write the conclusion back into that Issue, and don't merge the code
 
 ## Versions and branches
 

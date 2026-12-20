@@ -101,7 +101,7 @@ public-manifest.txt  .env.example
 4. Write `ai/sessions/YYYY-MM-DD-topic.md`: goal, changes, pitfalls
 5. If the architecture changed: write an ADR → update this file (architecture version +1) → sync `_example`, scaffolding, and CI rules
 
-**Experiments**: try bold ideas as prototypes in `spike/xxx`, where soft defaults can be skipped for now; a spike is never merged — once the idea is proven, rewrite it properly following the rules.
+**Experiments**: try bold ideas as prototypes in `spike/xxx`, where soft defaults can be skipped for now; a spike is never merged — once the idea is proven, rewrite it properly following the rules. On a team, a spike starts with an Issue (questions, pass criteria, time limit), begins once the owner approves, and its conclusion goes back into the Issue.
 
 ## 8. Machine-enforced checklist (CI must pass)
 - Module boundaries: [dependency-cruiser / eslint-plugin-boundaries / cargo workspace]

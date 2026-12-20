@@ -101,7 +101,7 @@ public-manifest.txt  .env.example
 4. 写 `ai/sessions/YYYY-MM-DD-主题.md`：目标、改动、坑
 5. 架构有变：写 ADR → 更新本文件（架构版本 +1）→ 同步 `_example`、脚手架、CI 规则
 
-**实验**：大胆想法在 `spike/xxx` 做原型，可暂不守软默认；spike 永不合并，验证后按规范重写。
+**实验**：大胆想法在 `spike/xxx` 做原型，可暂不守软默认；spike 永不合并，验证后按规范重写。团队项目里 spike 先开 Issue（问题、通过标准、限时），负责人点头再开工，结论写回 Issue。
 
 ## 8. 机器强制清单（CI 必须通过）
 - 模块边界：[dependency-cruiser / eslint-plugin-boundaries / cargo workspace]

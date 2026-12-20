@@ -84,6 +84,7 @@ Issue → claim → A/B/C proposal → you pick → feat branch → spec → you
 
 - **Not every task needs a proposal**: text edits and small bug fixes can go straight to a spec or a PR. Shared foundation modules (that many Issues depend on) always need one; get them wrong and everything downstream gets redone
 - Say in CONTRIBUTING.md how small tasks move: besides `feat/` and `fix/`, allow `docs/` and `chore/` branches, and say which tasks can skip the proposal and spec. On OrdBox's first test PR, the member's agent stopped to ask because the rules only described the feature flow
+- Also say how a spike moves: open an Issue first (questions, pass criteria, time limit), start once the owner approves, write the conclusion back into the Issue, and never merge the code. Before OrdBox's first spike, the agent stopped to ask again because this wasn't written down
 - **Claiming** (setting the assignee) just keeps two people from doing the same thing
 - One feature = one new session = one branch = one PR
 - Session logs carry the name: `ai/sessions/date-username-topic.md`

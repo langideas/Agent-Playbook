@@ -61,6 +61,8 @@ git switch -c spike/new-render-engine
 - spike 分支**永不合并**
 - 验证可行 → 回到提案模式，按规范在 `feat/` 分支重写
 - 需要改架构 → 写 ADR
+- 一个人做：直接跟 Agent 说“这是 spike”就行，不用开 Issue
+- 团队做：先开一个 Issue，写清要回答的问题、通过标准、限时几天，负责人点头再开工；做完把结论写回这个 Issue，代码不合并
 
 ## 版本与分支
 
