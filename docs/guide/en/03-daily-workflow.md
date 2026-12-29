@@ -11,6 +11,8 @@
 | Fixing a bug | New session, branch `fix/xxx`, you can skip the proposal | `ai/prompts/02-build.md` (say it's a bug fix) |
 | You have a bold idea and aren't sure it works | Branch `spike/xxx`, try anything, never merge | Just say "This is a spike, soft defaults don't apply" |
 | The AI says the current architecture doesn't fit | Have it draft an ADR; you decide whether to upgrade | `ai/decisions/_TEMPLATE.md` |
+| Before every task | Have the AI read the lessons and name the 3 that matter today | `ai/prompts/04-lessons-start.md` |
+| After every task | Have the AI turn its mistakes into rules and append them to the lessons | `ai/prompts/05-lessons-end.md` |
 | You've built 3–5 features | Clean-up pass: tidy up only, no new features | `ai/prompts/03-review.md` |
 | The AI made a mess of your local files | `git switch main`, delete the feat branch, and start over | — |
 
@@ -74,6 +76,17 @@ git switch -c spike/new-render-engine
 - Rolling back: if a feature has a problem, `git revert`; if production breaks, redeploy the previous tag
 
 Full rules in [`template-en/docs/VERSIONING.md`](../../../template-en/docs/VERSIONING.md).
+
+## The lessons file: fewer mistakes every week
+
+The model itself doesn't get smarter. What changes is the rules it reads before each task. The `## Lessons` section at the end of AGENTS.md is its notebook of mistakes:
+
+1. **Before starting**: send `ai/prompts/04-lessons-start.md` so it reads the lessons and names the 3 that matter for today's task
+2. **When finished**: send `ai/prompts/05-lessons-end.md` so it turns this session's mistakes and your corrections into one-line rules, and shows you before saving
+3. **At review time** (every 3–5 features): merge duplicates and remove outdated ones; turn lessons that keep coming back into locks (check scripts, deny rules), because the AI can still forget a rule written in text
+4. **Measure it**: do the same kind of task for a few days and write down one number each day: how many times you corrected it. If the number drops, the lessons file is working
+
+Lessons go in **each project's own** AGENTS.md. Only lessons that apply to every project are worth bringing back to this playbook.
 
 ## Preventing "long-run crashes"
 
