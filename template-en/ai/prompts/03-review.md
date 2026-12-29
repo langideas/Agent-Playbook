@@ -15,5 +15,6 @@ Review the whole repo against ARCHITECTURE.md and produce a report:
 4. Resource risks: timers/connections that are never released, caches with no size limit, requests with no timeout
 5. The rules themselves: which hard red lines or soft defaults are outdated or slowing development, and how to change them (draft an ADR if needed)
 6. Tech debt: update section 11 of ARCHITECTURE.md
+7. Lessons: tidy ## Lessons in AGENTS.md, merge duplicates and remove outdated ones; for lessons that keep coming back, suggest a check script or a deny rule that enforces them
 
 Give me the report first. After I confirm, clean things up one by one on a refactor/<topic> branch.

@@ -11,6 +11,8 @@
 | 修一个 bug | 新会话，分支 `fix/xxx`，可跳过提案 | `ai/prompts/02-build.md`（写明是修 bug） |
 | 有个大胆想法不确定行不行 | 分支 `spike/xxx`，随便试，永不合并 | 直接说“这是 spike，可以不守软默认” |
 | AI 说现有架构不适合 | 让它写 ADR 草稿，你决定要不要升级 | `ai/decisions/_TEMPLATE.md` |
+| 每次开工前 | 让 AI 先读教训，说出和今天有关的 3 条 | `ai/prompts/04-lessons-start.md` |
+| 每次任务结束 | 让 AI 把犯过的错写成规则，追加到教训本 | `ai/prompts/05-lessons-end.md` |
 | 做了 3–5 个功能 | 大扫除，只整理不加功能 | `ai/prompts/03-review.md` |
 | AI 把本地改乱了 | `git switch main`，删掉 feat 分支重来 | — |
 
@@ -74,6 +76,17 @@ git switch -c spike/new-render-engine
 - 回滚：功能有问题 `git revert`；线上崩了重新部署上一个 tag
 
 细则见 [`template/docs/VERSIONING.md`](../../template/docs/VERSIONING.md)。
+
+## 教训本：让 Agent 越用越少犯错
+
+模型本身不会变聪明，变的是它每次开工前读的规则。AGENTS.md 末尾的「## 教训」就是它的错题本：
+
+1. **开工前**：发 `ai/prompts/04-lessons-start.md`，让它读教训，并说出和今天任务有关的 3 条
+2. **结束后**：发 `ai/prompts/05-lessons-end.md`，让它把这次的错误和你的纠正写成一句一条的规则，先给你看再保存
+3. **复盘时**（每 3–5 个功能）：合并重复、删掉过时的；反复出现的教训改成“锁”（检查脚本、禁止规则），因为写在文字里的规则 AI 仍可能忘
+4. **看效果**：同一类任务连做几天，每天记一个数字：你纠正了它几次。数字下降，说明教训本在起作用
+
+教训写在**项目自己的** AGENTS.md 里。只有对所有项目都通用的教训，才值得提回这个 Playbook。
 
 ## 防“长跑崩溃”
 

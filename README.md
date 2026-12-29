@@ -24,6 +24,7 @@ Before coding     Discuss the architecture with the AI → ARCHITECTURE.md → c
 Every feature     Proposal mode (A keep / B blend / C redesign, you choose)
                   → Build mode (fresh session: spec → feat branch → checks green → session log → squash PR)
 Architecture move Write an ADR → update ARCHITECTURE.md (version +1) → sync the example and CI
+Every task        Start: read ## Lessons in AGENTS.md → End: append new lessons from mistakes and corrections
 Every 3–5 features Clean-up pass: check the code for drift, and check the rules for being outdated
 ```
 
